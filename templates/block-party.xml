@@ -13,7 +13,7 @@
   <Overview>
 Block Party runs your family's game servers at home: Minecraft Bedrock, Minecraft Java (Paper, Purpur, Vanilla, Fabric, Forge, NeoForge and modpacks) and Hytale, from one web panel that works on a desktop or a phone.
 
-Xbox, PlayStation and Switch players can join without any extra apps: the panel has its own console server list and a small DNS server, so consoles see your servers in a menu.
+Xbox, PlayStation and Switch players can join without any extra apps: the panel has its own console server list, so consoles see your servers in a menu. At home it shows under Friends, LAN Games; friends outside the house add the panel's Xbox account as a friend and join it from their Friends tab.
 
 - Add, start, stop, update and restart servers, with a live console
 - Players page: who's online, the allowlist, operators, and an Allow button for anyone who tried to join
@@ -44,6 +44,9 @@ After it starts, open the WebUI and create the owner account. The setup code is 
   <Screenshot>https://raw.githubusercontent.com/ScottSchneck/block-party/main/assets/screenshot-server.png</Screenshot>
   <Screenshot>https://raw.githubusercontent.com/ScottSchneck/block-party/main/assets/screenshot-phone.png</Screenshot>
   <Changes>
+### 1.8.0
+- Friends' consoles join from the Friends tab: sign in a spare Xbox account in Settings, Friends outside the house
+- Replaces DNS for consoles outside the house, which Minecraft 26.62 closed
 ### 1.7.1
 - The server list shows under LAN Games again on Minecraft 26.60 and later, and consoles can join it from there
 - Joining through a featured server doesn't work on Minecraft 26.62 and later; at home, use LAN Games
