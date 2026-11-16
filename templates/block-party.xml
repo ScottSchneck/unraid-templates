@@ -26,7 +26,7 @@ Xbox, PlayStation and Switch players can join without any extra apps: the panel 
 - Friends outside the house, overnight updates, notifications to your phone, Discord or email
 - Two-factor sign-in, and import from Crafty Controller
 
-IMPORTANT: give the container its own IP on your home network (Network Type br0, with a Fixed IP address). Consoles look for DNS on port 53 and the server list on port 19132, and every game server needs its own ports, so it can't share Unraid's IP.
+IMPORTANT: give the container its own IP on your home network (Network Type br0, with a Fixed IP address). Consoles look for DNS on port 53, the server list on port 19132 and LAN games on port 7551 (Minecraft 26.60 and later), and every game server needs its own ports, so it can't share Unraid's IP.
 
 After it starts, open the WebUI and create the owner account. The setup code is in the container's log.
   </Overview>
@@ -44,6 +44,9 @@ After it starts, open the WebUI and create the owner account. The setup code is 
   <Screenshot>https://raw.githubusercontent.com/ScottSchneck/block-party/main/assets/screenshot-server.png</Screenshot>
   <Screenshot>https://raw.githubusercontent.com/ScottSchneck/block-party/main/assets/screenshot-phone.png</Screenshot>
   <Changes>
+### 1.7.1
+- The server list shows under LAN Games again on Minecraft 26.60 and later, and consoles can join it from there
+- Joining through a featured server doesn't work on Minecraft 26.62 and later; at home, use LAN Games
 ### 1.7.0
 - Mods tab for Fabric, Forge and NeoForge servers (Modrinth and CurseForge)
 - Updates for CurseForge add-ons and for modpacks
@@ -88,5 +91,6 @@ First release.
   <Config Name="Extra servers file folder" Target="/config" Default="/mnt/user/appdata/blockparty/config" Mode="rw" Description="Optional servers.json for servers on other machines to show in the console menu." Type="Path" Display="advanced" Required="false" Mask="false">/mnt/user/appdata/blockparty/config</Config>
   <Config Name="DNS for other lookups" Target="DNS_UPSTREAM" Default="1.1.1.1:53" Description="Where the built-in DNS sends every lookup that isn't for a console's featured servers." Type="Variable" Display="advanced" Required="false" Mask="false">1.1.1.1:53</Config>
   <Config Name="Stop timeout" Target="STOP_TIMEOUT" Default="30" Description="Seconds a game server gets to save and stop when the container stops. With --stop-timeout 60 in Extra Parameters, keep it at 45 or less." Type="Variable" Display="advanced" Required="false" Mask="false">30</Config>
+  <Config Name="LAN Games on newer consoles" Target="LAN_DISCOVERY" Default="true" Description="true: the server list answers LAN searches from Minecraft 26.60 and later (UDP 7551), so it shows under Friends, LAN Games. Needs Network Type br0." Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
   <Config Name="Log level" Target="LOG_LEVEL" Default="info" Description="info, or debug for more detail when something isn't working." Type="Variable" Display="advanced" Required="false" Mask="false">info</Config>
 </Container>
